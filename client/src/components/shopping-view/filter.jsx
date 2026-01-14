@@ -1,5 +1,6 @@
 import { filterOptions } from "@/config";
 import { Fragment, useState } from "react";
+import { useSelector } from "react-redux"; // ✅ ADDED (SAFE)
 import { Label } from "../ui/label";
 import { Checkbox } from "../ui/checkbox";
 import { Separator } from "../ui/separator";
@@ -8,9 +9,25 @@ import { SlidersHorizontal } from "lucide-react";
 function ProductFilter({ filters, handleFilter }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // ✅ READ PRODUCTS FROM STORE (NO SIDE EFFECT)
+  const { productList } = useSelector(
+    (state) => state.shopProducts
+  );
+
+  // ✅ DYNAMIC BRAND OPTIONS (AUTO FROM PRODUCTS)
+  const dynamicBrandOptions = [
+    ...new Set(
+      (productList || [])
+        .map((p) => p.brand)
+        .filter(Boolean)
+    ),
+  ].map((brand) => ({
+    id: brand,
+    label: brand,
+  }));
+
   return (
     <div className="bg-white rounded-xl border shadow-sm sticky top-4">
-      
       {/* MOBILE FILTER BAR */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 border-b">
         <span className="font-bold text-sm">Filters</span>
@@ -45,7 +62,10 @@ function ProductFilter({ filters, handleFilter }) {
               </h3>
 
               <div className="flex flex-col gap-2">
-                {filterOptions[keyItem].map((option) => (
+                {(keyItem === "brand"
+                  ? dynamicBrandOptions
+                  : filterOptions[keyItem]
+                ).map((option) => (
                   <Label
                     key={option.id}
                     className="flex items-center gap-3 rounded-md px-2 py-1 cursor-pointer hover:bg-gray-50 transition"

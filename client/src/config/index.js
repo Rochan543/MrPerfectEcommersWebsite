@@ -73,19 +73,14 @@ export const addProductFormElements = [
       { id: "footwear", label: "Footwear" },
     ],
   },
-  {
-    label: "Brand",
-    name: "brand",
-    componentType: "select",
-    options: [
-      { id: "nike", label: "Nike" },
-      { id: "adidas", label: "Adidas" },
-      { id: "puma", label: "Puma" },
-      { id: "levi", label: "Levi's" },
-      { id: "zara", label: "Zara" },
-      { id: "h&m", label: "H&M" },
-    ],
-  },
+{
+  label: "Brand",
+  name: "brand",
+  componentType: "input",
+  type: "text",
+  placeholder: "Enter brand name",
+},
+
   {
     label: "Price",
     name: "price",
@@ -167,6 +162,9 @@ export const brandOptionsMap = {
   levi: "Levi",
   zara: "Zara",
   "h&m": "H&M",
+
+    /* ✅ YOUR BRAND (ADDED) */
+  mrperfect: "Mr Perfect",
 };
 
 export const filterOptions = {
@@ -184,6 +182,8 @@ export const filterOptions = {
     { id: "levi", label: "Levi's" },
     { id: "zara", label: "Zara" },
     { id: "h&m", label: "H&M" },
+        /* ✅ YOUR BRAND (ADDED) */
+    { id: "mrperfect", label: "Mr Perfect" },
   ],
 };
 
